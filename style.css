@@ -1,0 +1,71 @@
+:root{
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: white;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent-1: #89AACC;
+  --accent-2: #4E85BF;
+}
+
+/* Force dark */
+html,body{height:100%;}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: hsl(var(--bg)); color: hsl(var(--text)); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+.muted{color: hsl(var(--muted));}
+
+/* Accent gradient utility */
+.accent-gradient{background: linear-gradient(90deg,var(--accent-1) 0%,var(--accent-2) 100%);}
+.bg-accent-gradient{background: linear-gradient(90deg,var(--accent-1) 0%,var(--accent-2) 100%);} 
+.gradient-border{position:relative;border:1px solid transparent;background-clip:padding-box}
+.gradient-border::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));z:-1;}
+
+/* Display font sizes */
+.display-heading{font-family:'Instrument Serif', serif;}
+.display-counter{font-family:'Instrument Serif', serif;letter-spacing:0.02em}
+
+/* Glass */
+.gradient-border{box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+.ring{pointer-events:none}
+
+/* Cards */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border:1px solid rgba(255,255,255,0.03)}
+
+/* Keyframes */
+@keyframes scroll-down{
+  0%{transform:translateY(-100%)}
+  50%{transform:translateY(50%)}
+  100%{transform:translateY(200%)}
+}
+@keyframes role-fade-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes gradient-shift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.animate-scroll-down{animation:scroll-down 1.5s infinite ease-in-out}
+.btn-primary{border:1px solid transparent;background:transparent;position:relative}
+.btn-primary::before{content:'';position:absolute;inset:-1px;border-radius:9999px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));z:-1;opacity:0.12}
+.btn-ghost{border:1px solid rgba(255,255,255,0.06)}
+
+/* Marquee */
+#marquee-inner{display:inline-block;padding-left:2rem;animation:marquee 14s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* small responsive tweaks */
+@media (max-width: 768px){
+  .display-heading{font-size:2.25rem}
+}
+
+/* utility gradient background */
+.accent-gradient{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));background-size:200% 200%;animation:gradient-shift 6s infinite ease}
+
+/* subtle halftone overlay for cards on hover */
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);background-size:6px 6px;opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:0.6}
+
+/* small helpers */
+.text-text-primary{color:hsl(var(--text))}

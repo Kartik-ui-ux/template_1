@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Michael Smith — Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <!-- Tailwind Play CDN -->
+  <script>
+    tailwind = { config: { darkMode: 'class', theme: { extend: {} } } }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased text-[--text] bg-[hsl(var(--bg))] text-text-primary overflow-x-hidden">
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[hsl(var(--bg))]">
+    <div class="absolute top-6 left-6 text-sm text-muted uppercase">Portfolio</div>
+    <div class="relative flex flex-col items-center gap-6">
+      <div class="h-28 flex items-center overflow-hidden">
+        <div id="rotator" class="text-4xl md:text-6xl font-['Instrument Serif'] italic text-text-primary leading-none"></div>
+      </div>
+      <div id="loader-counter" class="display-counter text-6xl md:text-8xl font-['Instrument Serif'] italic">000</div>
+      <div class="w-72 md:w-[36rem] h-2 rounded-full bg-[hsl(var(--surface))] overflow-hidden mt-6">
+        <div id="loader-bar" class="h-full w-0 accent-gradient"></div>
+      </div>
+    </div>
+    <div class="absolute right-6 bottom-6 text-8xl md:text-9xl font-['Instrument Serif'] opacity-10">000</div>
+  </div>
+
+  <!-- Floating Navbar -->
+  <nav id="nav" class="fixed left-1/2 transform -translate-x-1/2 top-6 z-50 px-4 py-2 rounded-full backdrop-blur-md bg-[rgba(255,255,255,0.02)] border border-[hsl(var(--stroke))] shadow-sm flex items-center gap-6">
+    <div id="logo" class="w-10 h-10 rounded-full flex items-center justify-center relative gradient-border hover:scale-105 transition-transform cursor-pointer">
+      <span class="text-sm font-semibold">JA</span>
+      <span class="ring absolute -inset-0.5 rounded-full pointer-events-none accent-gradient" aria-hidden></span>
+    </div>
+    <ul class="hidden md:flex gap-4 items-center text-sm">
+      <li><a href="#hero" class="nav-link px-3 py-1 rounded-full">Home</a></li>
+      <li><a href="#works" class="nav-link px-3 py-1 rounded-full">Work</a></li>
+      <li><a href="#resume" class="nav-link px-3 py-1 rounded-full">Resume</a></li>
+    </ul>
+    <a href="#contact" class="ml-2 px-3 py-1 rounded-full border hover:scale-105 ">Say hi ↗</a>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <video id="hero-video" class="absolute inset-0 w-full h-full object-cover" playsinline muted autoplay loop></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.45)] to-transparent pointer-events-none"></div>
+    <div class="container mx-auto relative z-10 px-6 py-20 flex flex-col items-center text-center">
+      <div class="eyebrow text-xs tracking-widest uppercase text-muted mb-4">COLLECTION '26</div>
+      <h1 class="display-heading font-['Instrument Serif'] italic text-6xl md:text-8xl leading-tight">Michael Smith</h1>
+      <div class="role-line mt-4 text-xl text-muted">A <span id="role" class="font-semibold text-text-primary">Creative</span> lives in Chicago.</div>
+      <p class="mt-6 max-w-2xl text-muted">I build cinematic, interactive experiences—combining design, motion and code to craft memorable digital products.</p>
+      <div class="mt-8 flex gap-4">
+        <a href="#works" class="btn-primary px-6 py-3 rounded-2xl">See Works</a>
+        <a href="#contact" class="btn-ghost px-6 py-3 rounded-2xl">Reach Out</a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm flex flex-col items-center text-muted">
+      <div>SCROLL</div>
+      <div class="mt-2 w-0.5 h-12 bg-[rgba(255,255,255,0.08)] relative overflow-hidden rounded-full">
+        <div class="absolute left-0 w-full h-3 bg-accent-gradient animate-scroll-down"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Works -->
+  <section id="works" class="py-24 container mx-auto px-6">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="text-xs uppercase text-muted">Selected</div>
+        <h2 class="text-3xl md:text-4xl">Featured <em class="italic">projects</em></h2>
+        <p class="text-muted mt-2">A selection of projects focused on motion, spatial design and identity.</p>
+      </div>
+      <a href="#" class="text-sm px-3 py-2 rounded-full gradient-border">View all work</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <article class="card rounded-3xl overflow-hidden relative"> 
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=60&auto=format&fit=crop" alt="Automotive Motion" class="w-full h-64 object-cover transition-transform hover:scale-105">
+        <div class="card-label absolute bottom-4 left-4 bg-[rgba(0,0,0,0.35)] px-4 py-2 rounded-full text-sm">View — Automotive Motion</div>
+      </article>
+      <article class="card rounded-3xl overflow-hidden relative">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1200&q=60&auto=format&fit=crop" alt="Urban Architecture" class="w-full h-64 object-cover transition-transform hover:scale-105">
+        <div class="card-label absolute bottom-4 left-4 bg-[rgba(0,0,0,0.35)] px-4 py-2 rounded-full text-sm">View — Urban Architecture</div>
+      </article>
+      <article class="card rounded-3xl overflow-hidden relative hidden md:block">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?w=1200&q=60&auto=format&fit=crop" alt="Human Perspective" class="w-full h-64 object-cover transition-transform hover:scale-105">
+        <div class="card-label absolute bottom-4 left-4 bg-[rgba(0,0,0,0.35)] px-4 py-2 rounded-full text-sm">View — Human Perspective</div>
+      </article>
+      <article class="card rounded-3xl overflow-hidden relative hidden md:block">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=60&auto=format&fit=crop" alt="Brand Identity" class="w-full h-64 object-cover transition-transform hover:scale-105">
+        <div class="card-label absolute bottom-4 left-4 bg-[rgba(0,0,0,0.35)] px-4 py-2 rounded-full text-sm">View — Brand Identity</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section id="journal" class="py-16 bg-[hsl(var(--surface))]">
+    <div class="container mx-auto px-6">
+      <h3 class="text-2xl mb-6">Journal</h3>
+      <div class="flex gap-4 overflow-x-auto py-4">
+        <article class="min-w-[18rem] bg-[hsl(var(--bg))] p-4 rounded-full flex gap-4 items-center">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=60&auto=format&fit=crop" alt="article" class="w-20 h-20 object-cover rounded-full">
+          <div>
+            <div class="font-semibold">Designing Motion</div>
+            <div class="text-xs text-muted">May 2026 • 6 min</div>
+          </div>
+        </article>
+        <article class="min-w-[18rem] bg-[hsl(var(--bg))] p-4 rounded-full flex gap-4 items-center">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1526318472351-c75fcf0704f9?w=600&q=60&auto=format&fit=crop" alt="article" class="w-20 h-20 object-cover rounded-full">
+          <div>
+            <div class="font-semibold">On Spatial Narrative</div>
+            <div class="text-xs text-muted">Apr 2026 • 9 min</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorations -->
+  <section id="explorations" class="min-h-[200vh] py-24 relative">
+    <div class="sticky top-28 container mx-auto px-6 z-20">
+      <div class="eyebrow text-xs uppercase text-muted">Explorations</div>
+      <h2 class="text-4xl font-semibold">Parallax Gallery</h2>
+      <p class="text-muted max-w-xl">A gallery that moves with scroll to create depth and motion.</p>
+      <div class="mt-6">
+        <a href="#" class="px-4 py-2 rounded-full gradient-border">Dribbble</a>
+      </div>
+    </div>
+    <div id="parallax-gallery" class="absolute inset-0 grid grid-cols-2 gap-8 p-12 mt-48">
+      <div class="space-y-8">
+        <div class="explore-card w-full h-64 bg-cover bg-center rounded-2xl" style="background-image:url('https://images.unsplash.com/photo-1506765515384-028b60a970df?w=1200&q=60&auto=format&fit=crop')"></div>
+        <div class="explore-card w-full h-72 bg-cover bg-center rounded-2xl" style="background-image:url('https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?w=1200&q=60&auto=format&fit=crop')"></div>
+      </div>
+      <div class="space-y-8">
+        <div class="explore-card w-full h-72 bg-cover bg-center rounded-2xl" style="background-image:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1200&q=60&auto=format&fit=crop')"></div>
+        <div class="explore-card w-full h-64 bg-cover bg-center rounded-2xl" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=60&auto=format&fit=crop')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats" class="py-20 container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+      <div class="stat">
+        <div class="text-4xl font-bold" data-target="20">0</div>
+        <div class="text-muted">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="text-4xl font-bold" data-target="95">0</div>
+        <div class="text-muted">Projects Done</div>
+      </div>
+      <div class="stat">
+        <div class="text-4xl font-bold" data-target="200">0</div>
+        <div class="text-muted">% Satisfied Clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact" class="relative py-24">
+    <video id="footer-video" class="absolute inset-0 w-full h-full object-cover transform rotate-180" playsinline muted loop></video>
+    <div class="absolute inset-0 bg-[rgba(0,0,0,0.6)]"></div>
+    <div class="container mx-auto px-6 relative z-10 text-center">
+      <div class="marquee overflow-hidden whitespace-nowrap py-6 text-xl text-muted">
+        <div id="marquee-inner" class="inline-block">BUILDING THE FUTURE • BUILDING THE FUTURE • </div>
+      </div>
+      <a href="mailto:hello@michaelsmith.com" class="mt-8 inline-block px-8 py-4 rounded-3xl ">hello@michaelsmith.com</a>
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <span class="h-3 w-3 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-muted">Available for projects</span>
+      </div>
+      <div class="mt-12 border-t border-[hsl(var(--stroke))] pt-6 text-sm text-muted">© Michael Smith — 2026</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.24/dist/lenis.min.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
